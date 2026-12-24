@@ -10,15 +10,18 @@ description: >-
   or to add ranks to a list of journals or papers. Prefer it over journal-if
   for a JCR impact factor or any Chinese partition. Not for article-level
   citations, and not for a search by topic: the API needs a journal name.
+license: LicenseRef-MITNC-1.0
+homepage: https://github.com/Agents365-ai/easyscholar-skill
 ---
 
 # easyScholar
 
 One script calls `https://www.easyscholar.cc/open/getPublicationRank`. The API
-is free, needs a SecretKey, and permits 2 requests per second.
+is free, needs a SecretKey, and permits 2 requests per second. In the commands,
+`<skill-dir>` is the directory that contains this file.
 
 ```bash
-S=~/.agents/skills/easyscholar/scripts/easyscholar.py
+S=<skill-dir>/scripts/easyscholar.py
 python3 $S "Nature Medicine" "J Clin Oncol"          # core fields
 python3 $S --fields sciif,sci,sciUp,sciUpTop "Cell"  # selected fields
 python3 $S --all "Nature Medicine"                   # all returned fields
@@ -37,7 +40,7 @@ journals have a status other than `ok`:
 
 - **Time.** The script waits between requests, so a list takes approximately
   0.7 s for each journal. Do not run copies in parallel. For more than 25
-  journals, run a detached job with `~/.pi/agent/bin/job`.
+  journals, run the script in the background.
 - **Duplicates.** The script removes duplicate names, so the output can have
   fewer rows than the input. Join on the `query` column, not on the row number.
 - **Proxy.** The script connects directly and ignores the system proxy and the
@@ -81,12 +84,14 @@ not need the website cookies.
   use the full official name.
 - **Do not use an ISSN.** The API replies with success but gives unrelated
   partial data. The script rejects ISSNs.
-- **Do not fill a missing value from memory.** The `journal-if` skill has a
-  bundled table of JCR impact factors with a data year and a status for each
-  row. Use it when the user needs the year, and report both. Rows with the
-  status `easyscholar` came from this API and their year is inferred, so they
-  are not an independent check. For other journals, `journal-if` gives an
-  OpenAlex value. Label that value as approximate, not as JCR.
+- **Do not fill a missing value from memory.** The
+  [`journal-if`](https://github.com/Agents365-ai/journal-if) skill, if it is
+  installed, has a bundled table of JCR impact factors with a data year and a
+  status for each row. Use it when the user needs the year, and report both.
+  Rows with the status `easyscholar` came from this API and their year is
+  inferred, so they are not an independent check. For other journals,
+  `journal-if` gives an OpenAlex value. Label that value as approximate, not
+  as JCR.
 
 ## API facts
 
